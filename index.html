@@ -8,22 +8,81 @@
 <meta name="apple-mobile-web-app-title" content="Roma 2027">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#7a2e1e">
+<meta name="color-scheme" content="light">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.json">
 <title>Roma 2027</title>
 <style>
-html,body{margin:0;height:100%;background:#7a2e1e;color:#f5e6c8;font-family:-apple-system,Georgia,serif}
-main{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;box-sizing:border-box}
-h1{font-size:44px;letter-spacing:.08em;margin:0 0 8px}
-p{font-size:18px;line-height:1.5;margin:6px 0;max-width:22em}
-small{opacity:.7;margin-top:24px;font-size:14px}
+:root{--terra:#7a2e1e;--terra2:#a4472b;--ochre:#c8892b;--cream:#f7f1e6;--paper:#fffdf8;--ink:#2a211c;--muted:#7b6d63;--line:#e6dccd;--green:#4d6b3c}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif}
+header{background:var(--terra);color:#f5e6c8;padding:calc(env(safe-area-inset-top) + 14px) 18px 12px}
+header h1{font:700 26px/1.1 Georgia,serif;letter-spacing:.06em;margin:0}
+header p{margin:2px 0 0;font-size:13px;opacity:.85}
+nav{position:sticky;top:0;z-index:5;background:var(--terra);display:flex;gap:6px;overflow-x:auto;padding:0 12px 10px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+nav::-webkit-scrollbar{display:none}
+nav button{flex:0 0 auto;border:0;border-radius:12px;background:rgba(255,255,255,.12);color:#f5e6c8;padding:6px 10px;min-width:48px;text-align:center;font:inherit;line-height:1.1;cursor:pointer}
+nav button b{display:block;font:700 18px Georgia,serif}
+nav button small{font-size:11px;opacity:.8}
+nav button.on{background:#f5e6c8;color:var(--terra)}
+nav button.today{box-shadow:inset 0 0 0 2px var(--ochre)}
+main{max-width:720px;margin:0 auto;padding:16px 14px 60px}
+h2{font:700 24px/1.2 Georgia,serif;margin:4px 0 2px}
+.who{display:inline-block;font-size:12px;background:var(--line);border-radius:10px;padding:2px 8px;color:var(--muted);margin-bottom:12px}
+h3{font:700 13px/1 -apple-system,sans-serif;text-transform:uppercase;letter-spacing:.08em;color:var(--terra2);margin:26px 0 10px}
+.plan{list-style:none;margin:0;padding:0;border-left:2px solid var(--line)}
+.plan li{position:relative;padding:4px 0 12px 16px}
+.plan li:before{content:"";position:absolute;left:-6px;top:11px;width:10px;height:10px;border-radius:50%;background:var(--ochre)}
+.plan .t{font-weight:700;color:var(--terra);margin-right:6px;font-variant-numeric:tabular-nums}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.chip{border:1px solid var(--line);background:var(--paper);border-radius:14px;padding:3px 10px;font-size:14px;color:var(--ink);cursor:pointer}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:16px;margin:10px 0;overflow:hidden}
+.card .ph{width:100%;aspect-ratio:16/10;object-fit:cover;display:block;background:var(--line)}
+.cred{font-size:10.5px;color:var(--muted);padding:3px 14px 0;line-height:1.3}
+.cred a{color:var(--muted)}
+.cb{padding:12px 14px 14px}
+.cb h4{font:700 19px/1.25 Georgia,serif;margin:0 0 4px}
+.meta{font-size:13.5px;color:var(--muted);margin:2px 0}
+.meta a{color:var(--terra2);text-decoration:none}
+.badge{display:inline-block;font-size:12px;font-weight:700;border-radius:8px;padding:1px 7px;margin-right:6px;background:#efe3cf;color:var(--terra)}
+.badge.ok{background:#e3ecd9;color:var(--green)}
+.txt{margin:8px 0 0}
+.see{margin:10px 0 0;padding:0;list-style:none}
+.see li{display:flex;gap:10px;align-items:flex-start;padding:6px 0;border-top:1px dashed var(--line);font-size:14.5px}
+.see img{width:64px;height:64px;object-fit:cover;border-radius:8px;flex:0 0 auto}
+.see .dot{flex:0 0 auto;color:var(--ochre);font-weight:700}
+.meal{margin-top:6px}
+.meal .lab{font-weight:700;margin:14px 0 2px}
+.small .cb{padding:10px 14px}
+.small h4{font-size:17px}
+.btn{display:block;text-align:center;background:var(--terra);color:#fff;text-decoration:none;border-radius:12px;padding:12px;font-weight:600;margin:8px 0}
+.btn.alt{background:var(--paper);color:var(--terra);border:1.5px solid var(--terra)}
+.pts{counter-reset:p;list-style:none;padding:0;margin:8px 0}
+.pts li{counter-increment:p;display:flex;gap:10px;padding:8px 0;border-top:1px solid var(--line)}
+.pts li:before{content:counter(p);flex:0 0 26px;height:26px;border-radius:50%;background:var(--terra);color:#fff;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;margin-top:2px}
+.pts img{width:72px;height:72px;object-fit:cover;border-radius:10px;flex:0 0 auto}
+.pts b{display:block}
+.pts span{font-size:14px;color:#4a3f37}
+.row{display:flex;gap:10px;padding:10px 0;border-top:1px solid var(--line)}
+.row .d{flex:0 0 78px;font-weight:700;color:var(--terra);font-size:14px}
+.row .x b{display:block}
+.row .x span{font-size:14px;color:#4a3f37}
+details.card summary{list-style:none;cursor:pointer}
+details.card summary::-webkit-details-marker{display:none}
+details.card summary .cb:after{content:"Подробнее ▾";display:block;font-size:13px;color:var(--terra2);margin-top:6px}
+details.card[open] summary .cb:after{content:"Свернуть ▴"}
+.foot{font-size:12px;color:var(--muted);text-align:center;margin-top:30px}
+.upd{position:fixed;left:12px;right:12px;bottom:calc(env(safe-area-inset-bottom) + 12px);background:var(--ink);color:#fff;border-radius:12px;padding:10px 14px;font-size:14px;display:none;z-index:9}
 </style>
 </head>
 <body>
-<main>
-<h1>ROMA 2027</h1>
-<p>Скоро здесь будет наш путеводитель на 27.12 – 04.01.</p>
-<p>Добавьте эту страницу на экран «Домой»:<br>Safari → «Поделиться» → «На экран „Домой“».</p>
-<small>Тестовая страница · 19.12.2026</small>
-</main>
+<header><h1>ROMA 2027</h1><p>27 декабря — 4 января · Полина, Лилия, Владимир</p></header>
+<nav id="nav"></nav>
+<main id="main"></main>
+<div class="upd" id="upd">Путеводитель обновлён — закройте и откройте снова</div>
+<script src="credits.js"></script>
+<script src="data.js"></script>
+<script src="app.js"></script>
 </body>
 </html>
