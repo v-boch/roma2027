@@ -103,6 +103,15 @@
   let start = (location.hash || "").slice(1);
   if (!tabs.some(t => t.id === start)) { let saved = null; try { saved = localStorage.getItem("tab"); } catch (e) {} start = todayId || saved || "27"; }
   show(start);
+  window.addEventListener("hashchange", () => { const h = location.hash.slice(1); if (tabs.some(t => t.id === h)) { show(h); window.scrollTo(0, 0); } });
+  const standalone = window.navigator.standalone || (window.matchMedia && matchMedia("(display-mode: standalone)").matches);
+  let hid = false; try { hid = localStorage.getItem("hintOff") === "1"; } catch (e) {}
+  if (!standalone && !hid) {
+    const d = document.createElement("div"); d.className = "hint";
+    d.innerHTML = 'Чтобы путеводитель работал как приложение и без интернета: Safari → «Поделиться» → «На экран „Домой“». <button aria-label="Закрыть">✕</button>';
+    d.querySelector("button").onclick = () => { d.remove(); try { localStorage.setItem("hintOff", "1"); } catch (e) {} };
+    document.body.insertBefore(d, document.querySelector("header"));
+  }
 
   if ("serviceWorker" in navigator) {
     navigator.serviceWorker.register("sw.js").then(reg => {
