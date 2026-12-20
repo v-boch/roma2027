@@ -12,7 +12,7 @@ const MENUVIEW = (function () {
   function table(b) {
     const h = b.rows[0], rows = b.rows.slice(1);
     const iP = h.indexOf("€"), iL = h.indexOf("Лилии");
-    const iN = h.findIndex(x => x === "Заметка");
+    const iN = h.findIndex(x => x === "Заметка" || x === "Какое на вкус");
     return rows.map(r => {
       const note = iN > 0 && r[iN] ? `<div class="mnote">${r[iN]}</div>` : "";
       const price = iP > 0 && r[iP] ? `<span class="mp">€${esc(r[iP])}</span>` : "";
