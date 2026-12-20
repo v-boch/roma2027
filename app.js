@@ -20,7 +20,7 @@
       ${p.price ? `<div class="meta"><span class="badge">${esc(p.price)}</span>${esc(p.note || "")}</div>` : (p.note ? `<div class="meta">${esc(p.note)}</div>` : "")}
       <div class="meta">${mapLink(p.name, p.addr)}${tel(p.phone)}</div>
       ${p.hours ? `<div class="meta">🕘 ${esc(p.hours)}</div>` : ""}</div>`;
-    if (isFood(k)) return `<div class="card small">${head}<div class="cb" style="padding-top:0"><p class="txt" style="margin:0">${esc(p.text)}</p></div></div>`;
+    if (isFood(k)) return `<div class="card small">${head}<div class="cb" style="padding-top:0"><p class="txt" style="margin:0">${esc(p.text)}</p>${MENUVIEW.hasMenu(k) ? `<div class="mlinkrow"><a class="mlink" href="#menu" data-m="${k}">🍽 Меню с переводом →</a></div>` : ""}</div></div>`;
     const body = `<div class="cb" style="padding-top:0"><p class="txt">${esc(p.text)}</p>${p.see ? `<ul class="see">${p.see.map(s =>
       `<li>${has(s[0]) ? `<img class="lb" data-k="${s[0]}" src="img/${s[0]}.jpg" alt="" loading="lazy">` : `<span class="dot">◆</span>`}<div>${esc(s[1])}${has(s[0]) ? `<div class="cred" style="padding:2px 0 0">${esc(CREDITS[s[0]].a)}, ${esc(CREDITS[s[0]].l)}</div>` : ""}</div></li>`).join("")}</ul>` : ""}</div>`;
     return `<details class="card"><summary>${head}</summary>${body}</details>`;
@@ -163,21 +163,23 @@
   }
 
   // ——— Вкладки ———
-  const tabs = [...DAYS.map(d => ({ id: d.id, b: d.d, s: d.wd + " " + d.m })), { id: "map", b: "🗺", s: "карта" }, { id: "fly", b: "✈", s: "перелёты" }, { id: "info", b: "i", s: "полезное" }];
+  const tabs = [...DAYS.map(d => ({ id: d.id, b: d.d, s: d.wd + " " + d.m })), { id: "map", b: "🗺", s: "карта" }, { id: "menu", b: "🍽", s: "меню" }, { id: "fly", b: "✈", s: "перелёты" }, { id: "info", b: "i", s: "полезное" }];
   const todayId = (() => {
     const n = new Date(), m = n.getMonth() + 1, d = n.getDate();
     if (m === 12 && d >= 27 && d <= 31) return String(d);
     if (m === 1 && d >= 1 && d <= 4) return "0" + d;
     return null;
   })();
+  let pendingMenu = null;
   function show(id) {
     if (MAP) { MAP.remove(); MAP = null; meMarker = null; }
     const d = DAYS.find(x => x.id === id);
-    $("#main").innerHTML = (id === "fly" ? renderFlights() : id === "info" ? renderInfo() : id === "map" ? renderMapTab() : renderDay(d || DAYS[0])) +
+    $("#main").innerHTML = (id === "menu" ? `<h2>Меню с подстрочником</h2><span class="who">по заведениям программы</span><div id="menuroot">${MENUVIEW.html()}</div>` : id === "fly" ? renderFlights() : id === "info" ? renderInfo() : id === "map" ? renderMapTab() : renderDay(d || DAYS[0])) +
       `<div class="foot">Обновлено 20.12.2026 · ⏳ — уточняется</div>`;
     document.querySelectorAll("nav button").forEach(b => b.classList.toggle("on", b.dataset.id === id));
     const on = document.querySelector("nav button.on"); if (on) on.scrollIntoView({ inline: "center", block: "nearest" });
     try { localStorage.setItem("tab", id); } catch (e) {}
+    if (id === "menu") { document.documentElement.style.setProperty("--navh", $("#nav").offsetHeight + "px"); MENUVIEW.bind($("#menuroot")); if (pendingMenu) { MENUVIEW.jump($("#menuroot"), pendingMenu); pendingMenu = null; } }
     try { if (id === "map") initMap(null); else if (d && ROUTES[d.id]) initMap(d.id); } catch (e) { const el = $("#map"); if (el) el.innerHTML = '<div class="nomap">Карта не загрузилась — проверьте интернет.</div>'; }
   }
   $("#nav").innerHTML = tabs.map(t => `<button data-id="${t.id}" class="${t.id === todayId ? "today" : ""}"><b>${t.b}</b><small>${t.s}</small></button>`).join("");
@@ -185,6 +187,7 @@
   $("#main").addEventListener("click", e => {
     const im = e.target.closest("img.lb");
     if (im) { e.preventDefault(); e.stopPropagation(); openLb(im.dataset.k); return; }
+    const ml = e.target.closest("a.mlink"); if (ml) { e.preventDefault(); pendingMenu = ml.dataset.m; show("menu"); if (!document.querySelector("#m-" + pendingMenu)) window.scrollTo(0, 0); history.replaceState(null, "", "#menu"); return; }
     const a = e.target.closest("a.chip"); if (!a) return;
     const el = document.getElementById(a.getAttribute("href").slice(1)); if (!el) return;
     e.preventDefault();

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Меню Рим">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#7a2e1e">
+<meta name="color-scheme" content="light">
+<link rel="apple-touch-icon" href="menu-touch-icon.png">
+<link rel="manifest" href="manifest-menu.json">
+<link rel="stylesheet" href="menu.css">
+<title>Меню Рим 2027</title>
+<style>
+:root{--terra:#7a2e1e;--terra2:#a4472b;--ochre:#c8892b;--cream:#f7f1e6;--paper:#fffdf8;--ink:#2a211c;--muted:#7b6d63;--line:#e6dccd;--green:#4d6b3c}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif}
+header{background:var(--terra);color:#f5e6c8;padding:calc(env(safe-area-inset-top) + 14px) 18px 12px}
+header h1{font:700 26px/1.1 Georgia,serif;letter-spacing:.06em;margin:0}
+header p{margin:2px 0 0;font-size:13px;opacity:.85}
+main{max-width:720px;margin:0 auto;padding:6px 14px 60px}
+.foot{font-size:13px;color:var(--muted);text-align:center;margin-top:30px}
+</style>
+</head>
+<body>
+<div class="mtopbar"><b>МЕНЮ · ROMA 2027</b><a href="./">← путеводитель</a></div>
+<main id="menuroot"></main>
+<script src="menu.js"></script>
+<script src="menuview.js"></script>
+<script>
+(function(){
+  const r=document.getElementById("menuroot");
+  r.innerHTML=MENUVIEW.html();
+  MENUVIEW.bind(r);
+  const h=(location.hash||"").slice(1);
+  if(h) MENUVIEW.jump(r,h);
+  if("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(function(){});
+})();
+</script>
+</body>
+</html>
