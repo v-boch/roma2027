@@ -36,7 +36,9 @@
   }
   function routeBlock(seg) {
     let h = `<div class="seg${seg.opt ? " opt" : ""}"><div class="seglab">${seg.opt ? `<span class="badge alt">вариант</span>` : ""}${esc(seg.label)}</div>`;
-    if (seg.id === "02a") {
+    if (seg.id === "02d") {
+      h += `<div class="meta">Около 1 км по террасам и лестницам сада; обратно к выходу — крутой подъём. Точки на карте — приблизительно, ориентируйтесь по указателям.</div>`;
+    } else if (seg.id === "02a") {
       h += `<div class="meta">~${String(seg.km).replace(".", ",")} км по территории, около часа чистой ходьбы (оценка). Google Maps не знает дорожек внутри виллы — идите по карте выше и указателям.</div>`;
     } else {
       h += `<div class="meta">${seg.gmin} мин ходу по Google Maps · ${String(seg.km).replace(".", ",")} км · плюс время на остановки</div>`;
@@ -56,7 +58,7 @@
       return `<li>${t ? `<span class="t">${esc(t)}</span>` : ""}${esc(txt)}${extra}</li>`;
     }).join("")}</ul>`;
     const R = ROUTES[d.id] || [];
-    if (R.length) h += `<h3>Карта дня</h3><div class="map" id="map"></div><div class="mapbar"><button class="mbtn" id="locate">📍 Где я — и что рядом поесть</button></div><div id="near"></div>
+    if (R.length) h += `<h3>Карта дня</h3><div class="map" id="map"></div>${d.id === "02" ? `<div class="zoomb"><button data-z="02a">Вилла Адриана</button><button data-z="02d">Вилла д'Эсте</button><button data-z="02c">Аудиториум</button></div>` : ""}<div class="mapbar"><button class="mbtn" id="locate">📍 Где я — и что рядом поесть</button></div><div id="near"></div>
       <div class="legend"><span><i class="ln"></i>маршрут</span><span><i class="ln dash"></i>вариант</span><span><i class="dot" style="background:#2f7d4f"></i>наши брони</span><span><i class="dot" style="background:#d9822b"></i>поесть на выбор</span><span><i class="dot" style="background:#8a5a3c"></i>кафе</span></div>`;
     const seen = new Set(); const cards = [];
     d.plan.forEach(it => { const r = it[2]; (Array.isArray(r) ? r : r ? [r] : []).forEach(k => { if (P[k] && !seen.has(k)) { seen.add(k); cards.push(k); } }); });
@@ -117,7 +119,7 @@
       seg.geom.forEach(p => bounds.push(p));
     });
     const stopSet = new Set(); R.forEach(s => s.stops.forEach(k => stopSet.add(k)));
-    if (dayId === "02") R[0].stops.slice(0, -1).forEach((k, i) => GEO[k] && L.marker(GEO[k], { icon: L.divIcon({ className: "num", html: String(i + 1), iconSize: [22, 22], iconAnchor: [11, 11] }), zIndexOffset: 500 }).addTo(MAP).bindPopup(`<b>${i + 1}. ${esc(nameOf(k))}</b><br>${esc(textOf(k))}`));
+    if (dayId === "02") R.filter(s => s.id === "02a" || s.id === "02d").forEach(seg => seg.stops.slice(0, seg.id === "02a" ? -1 : undefined).forEach((k, i) => GEO[k] && L.marker(GEO[k], { icon: L.divIcon({ className: "num", html: String(i + 1), iconSize: [22, 22], iconAnchor: [11, 11] }), zIndexOffset: 500 }).addTo(MAP).bindPopup(`<b>${i + 1}. ${esc(nameOf(k))}</b><br>${esc(textOf(k))}`)));
     const sights = dayId ? [...stopSet] : Object.keys(GEO).filter(k => !k.startsWith("va_") && (POI[k] || P[k]) && !isFood(k) && k !== "hotel");
     sights.filter(k => !isFood(k) && k !== "hotel").forEach(k => {
       const ll = GEO[k]; if (!ll) return;
@@ -133,7 +135,8 @@
       L.circleMarker(ll, { radius: t ? 9 : 6, color: t ? "#2a211c" : "#fff", weight: t ? 2.5 : 2, fillColor: foodColor(k), fillOpacity: t ? 1 : .8 }).addTo(MAP).bindPopup(popup(k));
       if (t && dayId !== "02") bounds.push(ll);
     });
-    if (dayId === "02") MAP.fitBounds(R[0].geom, { padding: [22, 22] });
+    if (dayId === "02") { MAP.fitBounds(R.find(s => s.id === "02a").geom, { padding: [22, 22] });
+      document.querySelectorAll(".zoomb button").forEach(b => b.onclick = () => { const sg = R.find(s => s.id === b.dataset.z); MAP.fitBounds(sg.geom, { padding: [28, 28], maxZoom: 18 }); }); }
     else if (bounds.length) MAP.fitBounds(bounds, { padding: [22, 22], maxZoom: 16 }); else MAP.setView([41.897, 12.483], 14);
     $("#locate").onclick = locate;
   }
