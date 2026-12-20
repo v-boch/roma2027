@@ -11,6 +11,7 @@
 <meta name="color-scheme" content="light">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="lib/leaflet.css">
 <title>Roma 2027</title>
 <style>
 :root{--terra:#7a2e1e;--terra2:#a4472b;--ochre:#c8892b;--cream:#f7f1e6;--paper:#fffdf8;--ink:#2a211c;--muted:#7b6d63;--line:#e6dccd;--green:#4d6b3c}
@@ -73,7 +74,36 @@ details.card summary::-webkit-details-marker{display:none}
 details.card summary .cb:after{content:"Подробнее ▾";display:block;font-size:13px;color:var(--terra2);margin-top:6px}
 details.card[open] summary .cb:after{content:"Свернуть ▴"}
 .foot{font-size:12px;color:var(--muted);text-align:center;margin-top:30px}
-.hint{background:#f5e6c8;color:var(--terra);font-size:14px;padding:calc(env(safe-area-inset-top) + 10px) 44px 10px 16px;position:relative}.hint button{position:absolute;right:8px;bottom:6px;border:0;background:none;font-size:18px;color:var(--terra);padding:4px 8px}.upd{position:fixed;left:12px;right:12px;bottom:calc(env(safe-area-inset-bottom) + 12px);background:var(--ink);color:#fff;border-radius:12px;padding:10px 14px;font-size:14px;display:none;z-index:9}
+.hint{background:#f5e6c8;color:var(--terra);font-size:14px;padding:calc(env(safe-area-inset-top) + 10px) 44px 10px 16px;position:relative}.hint button{position:absolute;right:8px;bottom:6px;border:0;background:none;font-size:18px;color:var(--terra);padding:4px 8px}.map{height:340px;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#e8e2d6;z-index:0}
+.map.big{height:62vh}
+.nomap{padding:40px 16px;text-align:center;color:var(--muted)}
+.mapbar{margin:8px 0}
+.mbtn{width:100%;border:1.5px solid var(--terra);background:var(--paper);color:var(--terra);border-radius:12px;padding:11px;font:600 15px -apple-system,sans-serif}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12.5px;color:var(--muted);margin:6px 0 4px}
+.legend i{display:inline-block;vertical-align:middle;margin-right:5px}
+.legend .dot,.near .dot{width:11px;height:11px;border-radius:50%;border:1.5px solid #fff;box-shadow:0 0 0 1px #ccc;display:inline-block}
+.legend .ln{width:22px;height:0;border-top:4px solid #7a2e1e}
+.legend .ln.dash{border-top:4px dashed #3a6ea5}
+.near{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:10px 14px;margin:6px 0}
+.near .lab{font-weight:700;margin-bottom:4px}
+.nrow{display:block;padding:7px 0;border-top:1px solid var(--line);color:var(--ink);text-decoration:none;font-size:14.5px}
+.nrow span{color:var(--muted);font-size:13px}
+.num{background:#7a2e1e;color:#fff;border:2px solid #fff;border-radius:50%;font:700 11px/18px -apple-system,sans-serif;text-align:center;box-shadow:0 1px 3px rgba(0,0,0,.3)}
+.hm{font-size:20px;line-height:26px;text-align:center;background:none;border:0}
+.seg{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin:12px 0}
+.seg.opt{border-style:dashed;border-color:#a9bfd8}
+.seglab{font:700 17px/1.3 Georgia,serif;margin-bottom:4px}
+.badge.alt{background:#e3ecf6;color:#3a6ea5}
+.btn.alt{border-color:#3a6ea5;color:#3a6ea5}
+.btn{font-size:14.5px}
+img.lb{cursor:zoom-in}
+.lbx{position:fixed;inset:0;background:rgba(15,10,8,.94);z-index:2000;display:none;align-items:center;justify-content:center;flex-direction:column;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+.lbx.on{display:flex}
+.lbx img{max-width:100%;max-height:82vh;object-fit:contain}
+.lbc{color:#ccc;font-size:12px;padding:10px 16px;text-align:center}
+.lbx button{position:absolute;top:calc(env(safe-area-inset-top) + 10px);right:12px;background:rgba(255,255,255,.15);color:#fff;border:0;border-radius:50%;width:38px;height:38px;font-size:18px}
+.leaflet-popup-content{font:14px/1.4 -apple-system,sans-serif}
+.upd{position:fixed;left:12px;right:12px;bottom:calc(env(safe-area-inset-bottom) + 12px);background:var(--ink);color:#fff;border-radius:12px;padding:10px 14px;font-size:14px;display:none;z-index:9}
 </style>
 </head>
 <body>
@@ -81,7 +111,10 @@ details.card[open] summary .cb:after{content:"Свернуть ▴"}
 <nav id="nav"></nav>
 <main id="main"></main>
 <div class="upd" id="upd">Путеводитель обновлён — закройте и откройте снова</div>
+<script src="lib/leaflet.js"></script>
 <script src="credits.js"></script>
+<script src="geo.js"></script>
+<script src="routes.js"></script>
 <script src="data.js"></script>
 <script src="app.js"></script>
 </body>
