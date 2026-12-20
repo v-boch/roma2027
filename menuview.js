@@ -7,7 +7,7 @@ const MENUVIEW = (function () {
   MENU.secs.forEach((s, si) => s.venues.forEach(v => { if (v.id) HAS.add(v.id); }));
   const hasMenu = id => HAS.has(id) || !!ALIAS[id];
   const target = id => ALIAS[id] || id;
-  const lil = t => { const p = plain(t); return /^да/.test(p) && !/розов/.test(p) ? "ok" : /нельзя|сыр/.test(p) ? "no" : "mid"; };
+  const lil = t => { const p = plain(t); return /^да/.test(p) && !/розов|если/.test(p) ? "ok" : /нельзя|не брать/.test(p) ? "no" : "mid"; };
 
   function table(b) {
     const h = b.rows[0], rows = b.rows.slice(1);
