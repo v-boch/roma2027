@@ -7,7 +7,7 @@ const MENUVIEW = (function () {
   MENU.secs.forEach((s, si) => s.venues.forEach(v => { if (v.id) HAS.add(v.id); }));
   const hasMenu = id => HAS.has(id) || !!ALIAS[id];
   const target = id => ALIAS[id] || id;
-  const lil = t => { const p = plain(t); return /^да/.test(p) && !/печень|розов/.test(p) ? "ok" : /печень|субпродукт/.test(p) ? "no" : "mid"; };
+  const lil = t => { const p = plain(t); return /^да/.test(p) && !/розов/.test(p) ? "ok" : /нельзя|сыр/.test(p) ? "no" : "mid"; };
 
   function table(b) {
     const h = b.rows[0], rows = b.rows.slice(1);
@@ -26,7 +26,7 @@ const MENUVIEW = (function () {
   function html() {
     const jump = MENU.secs.map((s, i) => `<a href="#ms-${i}" data-j="ms-${i}">${esc(s.title.replace(/, 27–30.12/, "").replace(" и даты", ""))}</a>`).join("");
     let h = `<div class="mtools"><input type="search" id="mq" placeholder="Поиск: scampi, agnello, торт…" autocomplete="off" autocapitalize="off" spellcheck="false">
-      <div class="mrow2"><button class="mtog" id="mlil">Только для Лилии (Futura)</button><button class="mtog" id="mopen">Раскрыть всё</button></div></div><div class="mjump">${jump}</div>
+      <div class="mrow2"><button class="mtog" id="mopen">Раскрыть всё</button></div></div><div class="mjump">${jump}</div>
       <div class="mempty" id="mem">Ничего не найдено</div><div class="ms-all">`;
     MENU.secs.forEach((s, si) => {
       h += `<section class="ms" id="ms-${si}"${s.title.startsWith("Кафе") ? ' data-cafes="1"' : ""}><h2>${esc(s.title)}</h2>${blocks(s.intro)}`;
@@ -40,7 +40,7 @@ const MENUVIEW = (function () {
   }
 
   function bind(root) {
-    const q = root.querySelector("#mq"), lilb = root.querySelector("#mlil"), openb = root.querySelector("#mopen"), em = root.querySelector("#mem");
+    const q = root.querySelector("#mq"), lilb = root.querySelector("#mlil") || document.createElement("button"), openb = root.querySelector("#mopen"), em = root.querySelector("#mem");
     const vens = [...root.querySelectorAll("details.mv")];
     let onlyL = false; try { onlyL = localStorage.getItem("mLil") === "1"; } catch (e) {}
     let openAll = false;
