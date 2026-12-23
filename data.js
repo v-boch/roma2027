@@ -112,9 +112,9 @@ const P = {
           [null,"Колонны из проконнесского мрамора и окна с селенитом"]] },
 
   // ——— ЕДА: ВАШИ БРОНИ ———
-  barrique: { name: "La Barrique", kind: "food", addr: "Via del Boschetto 41b", phone: "+39 06 4782 5953", price: "€€", booked: "30.12, 21:30 · бронь на имя Bochkov",
+  barrique: { name: "La Barrique", kind: "food", addr: "Via del Boschetto 41b", phone: "+39 06 4782 5953", price: "€€", booked: "30.12, 21:30 · бронь на имя Bochkov", wine: "Берём: Emidio Pepe, Trebbiano d'Abruzzo 2022 — 80 €",
     text: "Маленькая винная остерия в Монти, 10 минут пешком от отеля. Короткое сезонное меню, домашняя паста, хорошие вина по бокалам. Первый ужин в Риме — без пафоса." },
-  cavour: { name: "Enoteca Cavour 313", kind: "food", addr: "Via Cavour 313", price: "€€€", booked: "31.12, 20:30 · новогоднее меню €110/чел, оплачено",
+  cavour: { name: "Enoteca Cavour 313", kind: "food", addr: "Via Cavour 313", price: "€€€", booked: "31.12, 20:30 · новогоднее меню €110/чел, оплачено", wine: "Берём: Nuzzella «Blanc de Noir» 24 mesi 2022 (Нерелло Маскалезе, Этна) — 75 € и Le Coste «Le Coste» 2019 (Лацио) — 80 €; итого 155 €. Дозаж Nuzzella уточнить у сомелье",
     text: "Старая римская энотека с деревянными кабинками. Новогодний дегустационный сет из 8 подач, акцент на морепродуктах; в полночь — чечевица с котекино на удачу. Стол за нами до ~00:30. Вино — отдельно." },
   ditirambo: { name: "Ditirambo", kind: "food", addr: "Piazza della Cancelleria 74", phone: "+39 06 687 1626", price: "€€", booked: "01.01, 13:30 · бронь на имя Bochkov",
     text: "Траттория у Кампо-де-Фьори с современной римской кухней. Про мясо well done скажите сразу. В отзывах пишут, что навязывают чаевые — они не обязательны." },

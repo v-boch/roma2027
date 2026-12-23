@@ -19,7 +19,8 @@
       ${p.booked ? `<div class="meta"><span class="badge ok">бронь</span>${esc(p.booked)}</div>` : ""}
       ${p.price ? `<div class="meta"><span class="badge">${esc(p.price)}</span>${esc(p.note || "")}</div>` : (p.note ? `<div class="meta">${esc(p.note)}</div>` : "")}
       <div class="meta">${mapLink(p.name, p.addr)}${tel(p.phone)}</div>
-      ${p.hours ? `<div class="meta">🕘 ${esc(p.hours)}</div>` : ""}</div>`;
+      ${p.hours ? `<div class="meta">🕘 ${esc(p.hours)}</div>` : ""}
+      ${p.wine ? `<div class="meta">🍷 ${esc(p.wine)}</div>` : ""}</div>`;
     if (isFood(k)) return `<div class="card small">${head}<div class="cb" style="padding-top:0"><p class="txt" style="margin:0">${esc(p.text)}</p>${MENUVIEW.hasMenu(k) ? `<div class="mlinkrow"><a class="mlink" href="#menu" data-m="${k}">🍽 Меню с переводом →</a></div>` : ""}</div></div>`;
     const body = `<div class="cb" style="padding-top:0"><p class="txt">${esc(p.text)}</p>${p.see ? `<ul class="see">${p.see.map(s =>
       `<li>${has(s[0]) ? `<img class="lb" data-k="${s[0]}" src="img/${s[0]}.jpg" alt="" loading="lazy">` : `<span class="dot">◆</span>`}<div>${esc(s[1])}${has(s[0]) ? `<div class="cred" style="padding:2px 0 0">${esc(CREDITS[s[0]].a)}, ${esc(CREDITS[s[0]].l)}</div>` : ""}</div></li>`).join("")}</ul>` : ""}</div>`;
