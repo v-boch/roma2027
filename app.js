@@ -87,7 +87,7 @@
       <h3>Памятка по аэропорту Шарль-де-Голль</h3>${FLIGHTS.cdg.map(c => `<div class="card small"><div class="cb"><h4>${esc(c[0])}</h4><p class="txt" style="margin:0">${esc(c[1])}</p></div></div>`).join("")}`;
   }
   function renderInfo() {
-    return `<h2>Полезное</h2>${INFO.map(c => `<div class="card small"><div class="cb"><h4>${esc(c[0])}</h4><p class="txt" style="margin:0">${esc(c[1])}</p></div></div>`).join("")}`;
+    return `<h2>Полезное</h2>${INFO.map(c => `<div class="card small"><div class="cb"><h4>${esc(c[0])}</h4><p class="txt" style="margin:0;white-space:pre-line">${esc(c[1])}</p></div></div>`).join("")}`;
   }
   function renderMapTab() {
     return `<h2>Карта</h2><span class="who">все места поездки</span>
