@@ -121,11 +121,11 @@
     });
     const stopSet = new Set(); R.forEach(s => s.stops.forEach(k => stopSet.add(k)));
     if (dayId === "02") R.filter(s => s.id === "02a" || s.id === "02d").forEach(seg => seg.stops.slice(0, seg.id === "02a" ? -1 : undefined).forEach((k, i) => GEO[k] && L.marker(GEO[k], { icon: L.divIcon({ className: "num", html: String(i + 1), iconSize: [22, 22], iconAnchor: [11, 11] }), zIndexOffset: 500 }).addTo(MAP).bindPopup(`<b>${i + 1}. ${esc(nameOf(k))}</b><br>${esc(textOf(k))}`)));
-    const sights = dayId ? [...stopSet] : Object.keys(GEO).filter(k => !k.startsWith("va_") && (POI[k] || P[k]) && !isFood(k) && k !== "hotel");
+    const sights = dayId ? [...new Set([...stopSet, ...day.plan.flatMap(it => it[2] || []).filter(k => P[k])])] : Object.keys(GEO).filter(k => !k.startsWith("va_") && (POI[k] || P[k]) && !isFood(k) && k !== "hotel");
     sights.filter(k => !isFood(k) && k !== "hotel").forEach(k => {
       const ll = GEO[k]; if (!ll) return;
       L.circleMarker(ll, { radius: 6, color: "#fff", weight: 2, fillColor: "#7a2e1e", fillOpacity: 1 }).addTo(MAP).bindPopup(`<b>${esc(nameOf(k))}</b><br>${esc(textOf(k))}`);
-      if (!dayId) bounds.push(ll);
+      if (!dayId || dayId === "01") bounds.push(ll);
     });
     L.marker(GEO.hotel, { icon: hotelIcon() }).addTo(MAP).bindPopup("<b>Наш отель</b><br>Via di Santa Prassede 25");
     const todayFood = new Set();
@@ -176,7 +176,7 @@
     if (MAP) { MAP.remove(); MAP = null; meMarker = null; }
     const d = DAYS.find(x => x.id === id);
     $("#main").innerHTML = (id === "menu" ? `<h2>Меню с подстрочником</h2><span class="who">по заведениям программы</span><div id="menuroot">${MENUVIEW.html()}</div>` : id === "fly" ? renderFlights() : id === "info" ? renderInfo() : id === "map" ? renderMapTab() : renderDay(d || DAYS[0])) +
-      `<div class="foot">Обновлено 20.12.2026 · ⏳ — уточняется</div>`;
+      `<div class="foot">Обновлено 25.12.2026 · ⏳ — уточняется</div>`;
     document.querySelectorAll("nav button").forEach(b => b.classList.toggle("on", b.dataset.id === id));
     const on = document.querySelector("nav button.on"); if (on) on.scrollIntoView({ inline: "center", block: "nearest" });
     try { localStorage.setItem("tab", id); } catch (e) {}
