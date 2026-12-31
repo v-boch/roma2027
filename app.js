@@ -59,7 +59,7 @@
       return `<li>${t ? `<span class="t">${esc(t)}</span>` : ""}${esc(txt)}${extra}</li>`;
     }).join("")}</ul>`;
     const R = ROUTES[d.id] || [];
-    if (R.length) h += `<h3>Карта дня</h3><div class="map" id="map"></div>${d.id === "02" ? `<div class="zoomb"><button data-z="02a">Вилла Адриана</button><button data-z="02d">Вилла д'Эсте</button><button data-z="02c">Аудиториум</button></div>` : ""}<div class="mapbar"><button class="mbtn" id="locate">📍 Где я — и что рядом поесть</button></div><div id="near"></div>
+    if (R.length) h += `<h3>Карта дня</h3><div class="map" id="map"></div><div class="mapbar"><button class="mbtn" id="locate">📍 Где я — и что рядом поесть</button></div><div id="near"></div>
       <div class="legend"><span><i class="ln"></i>маршрут</span><span><i class="ln dash"></i>вариант</span><span><i class="dot" style="background:#2f7d4f"></i>наши брони</span><span><i class="dot" style="background:#d9822b"></i>поесть на выбор</span><span><i class="dot" style="background:#8a5a3c"></i>кафе</span></div>`;
     const seen = new Set(); const cards = [];
     d.plan.forEach(it => { const r = it[2]; (Array.isArray(r) ? r : r ? [r] : []).forEach(k => { if (P[k] && !seen.has(k)) { seen.add(k); cards.push(k); } }); });
@@ -120,12 +120,11 @@
       seg.geom.forEach(p => bounds.push(p));
     });
     const stopSet = new Set(); R.forEach(s => s.stops.forEach(k => stopSet.add(k)));
-    if (dayId === "02") R.filter(s => s.id === "02a" || s.id === "02d").forEach(seg => seg.stops.slice(0, seg.id === "02a" ? -1 : undefined).forEach((k, i) => GEO[k] && L.marker(GEO[k], { icon: L.divIcon({ className: "num", html: String(i + 1), iconSize: [22, 22], iconAnchor: [11, 11] }), zIndexOffset: 500 }).addTo(MAP).bindPopup(`<b>${i + 1}. ${esc(nameOf(k))}</b><br>${esc(textOf(k))}`)));
     const sights = dayId ? [...new Set([...stopSet, ...day.plan.flatMap(it => it[2] || []).filter(k => P[k])])] : Object.keys(GEO).filter(k => !k.startsWith("va_") && (POI[k] || P[k]) && !isFood(k) && k !== "hotel");
     sights.filter(k => !isFood(k) && k !== "hotel").forEach(k => {
       const ll = GEO[k]; if (!ll) return;
       L.circleMarker(ll, { radius: 6, color: "#fff", weight: 2, fillColor: "#7a2e1e", fillOpacity: 1 }).addTo(MAP).bindPopup(`<b>${esc(nameOf(k))}</b><br>${esc(textOf(k))}`);
-      if (!dayId || dayId === "01") bounds.push(ll);
+      if (!dayId || dayId === "01" || dayId === "02") bounds.push(ll);
     });
     L.marker(GEO.hotel, { icon: hotelIcon() }).addTo(MAP).bindPopup("<b>Наш отель</b><br>Via di Santa Prassede 25");
     const todayFood = new Set();
@@ -134,11 +133,9 @@
       const ll = GEO[k]; if (!ll) return;
       const t = todayFood.has(k);
       L.circleMarker(ll, { radius: t ? 9 : 6, color: t ? "#2a211c" : "#fff", weight: t ? 2.5 : 2, fillColor: foodColor(k), fillOpacity: t ? 1 : .8 }).addTo(MAP).bindPopup(popup(k));
-      if (t && dayId !== "02") bounds.push(ll);
+      if (t) bounds.push(ll);
     });
-    if (dayId === "02") { MAP.fitBounds(R.find(s => s.id === "02a").geom, { padding: [22, 22] });
-      document.querySelectorAll(".zoomb button").forEach(b => b.onclick = () => { const sg = R.find(s => s.id === b.dataset.z); MAP.fitBounds(sg.geom, { padding: [28, 28], maxZoom: 18 }); }); }
-    else if (bounds.length) MAP.fitBounds(bounds, { padding: [22, 22], maxZoom: 16 }); else MAP.setView([41.897, 12.483], 14);
+    if (bounds.length) MAP.fitBounds(bounds, { padding: [22, 22], maxZoom: 16 }); else MAP.setView([41.897, 12.483], 14);
     $("#locate").onclick = locate;
   }
   function dist(a, b) { const R = 6371000, r = Math.PI / 180; const dLat = (b[0] - a[0]) * r, dLon = (b[1] - a[1]) * r; const x = Math.sin(dLat / 2) ** 2 + Math.cos(a[0] * r) * Math.cos(b[0] * r) * Math.sin(dLon / 2) ** 2; return 2 * R * Math.asin(Math.sqrt(x)); }
@@ -176,7 +173,7 @@
     if (MAP) { MAP.remove(); MAP = null; meMarker = null; }
     const d = DAYS.find(x => x.id === id);
     $("#main").innerHTML = (id === "menu" ? `<h2>Меню с подстрочником</h2><span class="who">по заведениям программы</span><div id="menuroot">${MENUVIEW.html()}</div>` : id === "fly" ? renderFlights() : id === "info" ? renderInfo() : id === "map" ? renderMapTab() : renderDay(d || DAYS[0])) +
-      `<div class="foot">Обновлено 27.12.2026 · ⏳ — уточняется</div>`;
+      `<div class="foot">Обновлено 31.12.2026 · ⏳ — уточняется</div>`;
     document.querySelectorAll("nav button").forEach(b => b.classList.toggle("on", b.dataset.id === id));
     const on = document.querySelector("nav button.on"); if (on) on.scrollIntoView({ inline: "center", block: "nearest" });
     try { localStorage.setItem("tab", id); } catch (e) {}
