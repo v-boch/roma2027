@@ -42,7 +42,7 @@
     } else if (seg.id === "02a") {
       h += `<div class="meta">~${String(seg.km).replace(".", ",")} км по территории, около часа чистой ходьбы (оценка). Google Maps не знает дорожек внутри виллы — идите по карте выше и указателям.</div>`;
     } else {
-      h += `<div class="meta">${seg.gmin} мин ходу по Google Maps · ${String(seg.km).replace(".", ",")} км · плюс время на остановки</div>`;
+      h += `<div class="meta">${seg.gmin} мин ходу, примерно · ${String(seg.km).replace(".", ",")} км · плюс время на остановки</div>`;
       h += seg.chunks.map((c, i) => `<a class="btn${seg.opt ? " alt" : ""}" href="${c.url}" target="_blank" rel="noopener">${seg.chunks.length > 1 ? `Часть ${i + 1}: ` : ""}${esc(nameOf(c.a))} → ${esc(nameOf(c.b))} · ${c.gmin} мин</a>`).join("");
     }
     const stops = seg.stops.filter((k, i) => !(i > 0 && k === seg.stops[i - 1]));
