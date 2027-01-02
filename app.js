@@ -51,6 +51,7 @@
 
   function renderDay(d) {
     let h = `<h2>${d.d} ${d.m} · ${d.title}</h2><span class="who">${d.wd} · ${esc(d.who)}</span>`;
+    if (d.tip) h += `<div class="tip"><b class="tiph">⏰ ${esc(d.tip.h)}</b>${d.tip.rows.map(r => `<div class="tipr"><span>${esc(r[0])}</span><p>${esc(r[1])}</p></div>`).join("")}<div class="tipr tipe"><span>${esc(d.tip.end[0])}</span><p>${esc(d.tip.end[1])}</p></div></div>`;
     h += `<h3>План</h3><ul class="plan">${d.plan.map(it => {
       const [t, txt, ref] = it;
       let extra = "";
