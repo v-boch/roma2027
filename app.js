@@ -173,7 +173,7 @@
     if (MAP) { MAP.remove(); MAP = null; meMarker = null; }
     const d = DAYS.find(x => x.id === id);
     $("#main").innerHTML = (id === "menu" ? `<h2>Меню с подстрочником</h2><span class="who">по заведениям программы</span><div id="menuroot">${MENUVIEW.html()}</div>` : id === "fly" ? renderFlights() : id === "info" ? renderInfo() : id === "map" ? renderMapTab() : renderDay(d || DAYS[0])) +
-      `<div class="foot">Обновлено 01.01.2027 · ⏳ — уточняется</div>`;
+      `<div class="foot">Обновлено 02.01.2027 · ⏳ — уточняется</div>`;
     document.querySelectorAll("nav button").forEach(b => b.classList.toggle("on", b.dataset.id === id));
     const on = document.querySelector("nav button.on"); if (on) on.scrollIntoView({ inline: "center", block: "nearest" });
     try { localStorage.setItem("tab", id); } catch (e) {}
